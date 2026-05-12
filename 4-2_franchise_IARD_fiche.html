@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Fiche — 4.2 La Franchise en assurance IARD (avec calculateurs)</title>
+<style>
+  :root{
+    --bleu:#1f4e8c;
+    --bleu-clair:#e8f0fb;
+    --rouge:#c0392b;
+    --rouge-clair:#fdecea;
+    --vert:#27ae60;
+    --vert-clair:#e8f8ef;
+    --orange:#e67e22;
+    --orange-clair:#fdf2e6;
+    --violet:#8e44ad;
+    --violet-clair:#f3e8f9;
+    --gris:#f5f6f8;
+    --texte:#2c3e50;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    color:var(--texte);
+    background:#fafbfc;
+    margin:0;padding:30px;line-height:1.55;
+  }
+  .container{max-width:1100px;margin:0 auto;}
+  h1{
+    color:white;background:linear-gradient(90deg,var(--bleu),#2a6bb8);
+    padding:18px 24px;border-radius:10px;margin:0 0 20px;font-size:1.8em;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+  }
+  h2{
+    color:var(--bleu);border-left:6px solid var(--bleu);
+    padding:6px 14px;margin:35px 0 15px;
+    background:var(--bleu-clair);border-radius:0 8px 8px 0;
+  }
+  h3{color:var(--rouge);margin-top:22px;}
+  .def{
+    background:var(--bleu-clair);border-left:5px solid var(--bleu);
+    padding:14px 18px;border-radius:6px;margin:15px 0;
+  }
+  .def strong{color:var(--bleu);}
+  .objectif{display:flex;gap:15px;flex-wrap:wrap;margin:15px 0;}
+  .obj-card{
+    flex:1;min-width:240px;background:white;border-top:4px solid var(--orange);
+    padding:14px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.06);
+  }
+  .obj-card .icon{font-size:1.8em;}
+  .calc{
+    background:white;border:2px solid var(--vert);border-radius:10px;
+    padding:18px;margin:15px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);
+  }
+  .calc-row{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 0;border-bottom:1px dashed #ddd;flex-wrap:wrap;
+  }
+  .calc-row:last-child{border:none;font-weight:bold;color:var(--vert);font-size:1.15em;}
+  .calc-label{flex:1;min-width:180px;}
+  .calc-val{font-weight:bold;min-width:80px;text-align:right;}
+  .minus{color:var(--rouge);font-weight:bold;}
+  .typo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px;margin:15px 0;}
+  .typo{
+    border-radius:10px;padding:15px;box-shadow:0 2px 8px rgba(0,0,0,.08);
+    border-top:5px solid;background:white;
+  }
+  .typo.absolue{border-color:var(--rouge);}.typo.absolue h4{color:var(--rouge);}
+  .typo.relative{border-color:var(--orange);}.typo.relative h4{color:var(--orange);}
+  .typo.proportionnelle{border-color:var(--violet);}.typo.proportionnelle h4{color:var(--violet);}
+  .typo.temporelle{border-color:var(--vert);}.typo.temporelle h4{color:var(--vert);}
+  .typo h4{margin:0 0 10px;font-size:1.15em;}
+  .typo .exemple{background:var(--gris);padding:10px;border-radius:6px;margin-top:10px;font-size:.92em;}
+  table{
+    width:100%;border-collapse:collapse;margin:15px 0;
+    background:white;box-shadow:0 2px 8px rgba(0,0,0,.06);
+    border-radius:8px;overflow:hidden;
+  }
+  th{background:var(--bleu);color:white;padding:12px;text-align:left;}
+  th:nth-child(2){background:var(--rouge);}
+  th:nth-child(3){background:var(--orange);}
+  td{padding:11px;border-bottom:1px solid #eee;vertical-align:top;}
+  tr:nth-child(even) td{background:#fafafa;}
+  .legal{
+    background:linear-gradient(135deg,#fff4e6,#ffe8d1);
+    border:2px dashed var(--orange);border-radius:10px;padding:18px;margin:15px 0;
+  }
+  .legal h3{color:var(--orange);margin-top:0;}
+  .chiffre{
+    display:inline-block;background:white;border:2px solid var(--orange);
+    color:var(--orange);font-weight:bold;font-size:1.2em;
+    padding:3px 10px;border-radius:6px;margin:0 4px;
+  }
+  .checklist{
+    background:var(--vert-clair);border-left:5px solid var(--vert);
+    padding:15px 20px;border-radius:6px;margin:15px 0;
+  }
+  .checklist ul{list-style:none;padding-left:0;}
+  .checklist li{
+    padding:8px 0;padding-left:32px;position:relative;
+    border-bottom:1px dashed #c4e6d0;
+  }
+  .checklist li:last-child{border:none;}
+  .checklist li::before{
+    content:"✓";position:absolute;left:0;top:8px;
+    color:var(--vert);font-weight:bold;font-size:1.3em;
+  }
+  .fvv{display:flex;gap:15px;margin:15px 0;flex-wrap:wrap;}
+  .fvv-card{flex:1;min-width:300px;padding:15px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+  .fvv-card.f{background:var(--rouge-clair);border:2px solid var(--rouge);}
+  .fvv-card.f h4{color:var(--rouge);margin-top:0;}
+  .fvv-card.v{background:var(--violet-clair);border:2px solid var(--violet);}
+  .fvv-card.v h4{color:var(--violet);margin-top:0;}
+  .alert{
+    background:#fff8e1;border-left:5px solid #f39c12;
+    padding:12px 16px;border-radius:6px;margin:12px 0;
+  }
+  .alert::before{content:"⚠ ";font-size:1.2em;}
+  .astuce{
+    background:var(--vert-clair);border-left:5px solid var(--vert);
+    padding:12px 16px;border-radius:6px;margin:12px 0;
+  }
+  .astuce::before{content:"💡 ";font-size:1.2em;}
+
+  /* ====== CALCULATEURS ====== */
+  .calculo{
+    background:linear-gradient(135deg,#ffffff,#f9fcff);
+    border:2px solid var(--bleu);border-radius:12px;
+    padding:20px;margin:18px 0;box-shadow:0 4px 12px rgba(31,78,140,.08);
+  }
+  .calculo h3{color:var(--bleu);margin:0 0 12px;display:flex;align-items:center;gap:8px;}
+  .calculo .desc{font-size:.92em;color:#555;margin-bottom:14px;font-style:italic;}
+  .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;}
+  .field{display:flex;flex-direction:column;}
+  .field label{font-size:.88em;color:#444;margin-bottom:4px;font-weight:600;}
+  .field input, .field select{
+    padding:8px 10px;border:1.5px solid #cbd6e2;border-radius:6px;
+    font-size:.95em;background:white;transition:border .15s;
+  }
+  .field input:focus, .field select:focus{outline:none;border-color:var(--bleu);}
+  .resultat{
+    background:linear-gradient(90deg,var(--vert),#2ecc71);color:white;
+    padding:12px 16px;border-radius:8px;margin-top:10px;
+    font-size:1.05em;line-height:1.6;
+  }
+  .resultat strong{font-size:1.3em;display:block;margin-top:4px;}
+  .resultat.warn{background:linear-gradient(90deg,#e67e22,#f39c12);}
+  .resultat.err{background:linear-gradient(90deg,#c0392b,#e74c3c);}
+  .detail-calc{
+    background:rgba(255,255,255,.18);padding:8px 12px;border-radius:6px;
+    margin-top:8px;font-size:.88em;font-family:'Courier New',monospace;
+  }
+  .toc{
+    background:white;border:2px solid var(--bleu-clair);border-radius:10px;
+    padding:15px 20px;margin:15px 0;
+  }
+  .toc h3{color:var(--bleu);margin-top:0;}
+  .toc a{color:var(--bleu);text-decoration:none;display:inline-block;margin:3px 0;}
+  .toc a:hover{text-decoration:underline;}
+
+  .footer{
+    text-align:center;color:#888;font-size:.85em;margin-top:40px;
+    padding-top:15px;border-top:1px solid #eee;
+  }
+  @media print{
+    .calculo{break-inside:avoid;}
+    body{padding:10px;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>📘 Fiche 4.2 — La Franchise en assurance IARD <span style="font-size:.6em;opacity:.85;">(avec calculateurs)</span></h1>
+
+<div class="toc">
+<h3>🧭 Navigation rapide</h3>
+<a href="#def">▸ Définition</a> &nbsp;|&nbsp;
+<a href="#logique">▸ Logique indemnitaire</a> &nbsp;|&nbsp;
+<a href="#typo">▸ 4 types de franchises</a> &nbsp;|&nbsp;
+<a href="#vetuste">▸ Franchise vs Vétusté</a> &nbsp;|&nbsp;
+<a href="#modalites">▸ Modalités & Cat Nat</a> &nbsp;|&nbsp;
+<a href="#expert">▸ Rôle de l'expert</a> &nbsp;|&nbsp;
+<a href="#calcs"><strong>🧮 CALCULATEURS</strong></a>
+</div>
+
+<!-- ============ DÉFINITION ============ -->
+<h2 id="def">🔹 Définition clé</h2>
+<div class="def">
+<strong>Franchise</strong> = part du préjudice qui <strong>reste à la charge de l'assuré</strong> en cas de sinistre, même lorsque celui-ci est garanti par le contrat.<br>
+C'est un <strong>mécanisme contractuel de partage du risque</strong> entre l'assuré et l'assureur.
+</div>
+
+<h2>🎯 Pourquoi une franchise ? (double objectif)</h2>
+<div class="objectif">
+  <div class="obj-card"><div class="icon">🧍</div><strong>Responsabiliser l'assuré</strong><br><small>Éviter les déclarations systématiques pour petits sinistres.</small></div>
+  <div class="obj-card" style="border-top-color:var(--violet);"><div class="icon">💰</div><strong>Maîtriser les coûts</strong><br><small>Plus la franchise est élevée → plus la prime peut être réduite.</small></div>
+</div>
+
+<!-- ============ 4.2.1 ============ -->
+<h2 id="logique">📐 4.2.1 — Logique indemnitaire</h2>
+<p>La franchise est <strong>toujours déduite en dernier</strong>, après évaluation des dommages, vétusté, plafonds et exclusions.</p>
+
+<div class="calc">
+<div style="text-align:center;font-weight:bold;color:var(--bleu);margin-bottom:10px;">Exemple type</div>
+<div class="calc-row"><span class="calc-label">Dommages évalués</span><span class="calc-val">3 500 €</span></div>
+<div class="calc-row"><span class="calc-label minus">− Vétusté appliquée</span><span class="calc-val">500 €</span></div>
+<div class="calc-row"><span class="calc-label minus">− Franchise prévue au contrat</span><span class="calc-val">300 €</span></div>
+<div class="calc-row"><span class="calc-label">= Indemnité versée à l'assuré</span><span class="calc-val">2 700 €</span></div>
+</div>
+
+<div class="alert">La franchise ne s'applique <strong>jamais à la valeur brute du bien</strong>, uniquement à la somme effectivement indemnisable.</div>
+
+<!-- ============ 4.2.2 TYPOLOGIE ============ -->
+<h2 id="typo">🗂️ 4.2.2 — Les 4 types de franchises</h2>
+<div class="typo-grid">
+  <div class="typo absolue"><h4>1️⃣ Franchise ABSOLUE</h4><p><strong>La plus répandue.</strong> Montant fixe <strong>systématiquement déduit</strong>.</p><div class="exemple"><strong>Ex :</strong> sinistre 3 000 € − franchise 400 € → <strong>2 600 €</strong></div></div>
+  <div class="typo relative"><h4>2️⃣ Franchise RELATIVE (seuil)</h4><p>Fonctionne comme un <strong>seuil de déclenchement</strong> : sinistre ≤ franchise → 0, sinon → tout.</p><div class="exemple"><strong>Ex :</strong> franchise 400 € · dommages 380 € → 0 € · dommages 500 € → <strong>500 €</strong></div></div>
+  <div class="typo proportionnelle"><h4>3️⃣ Franchise PROPORTIONNELLE</h4><p>En <strong>% des dommages</strong>, avec parfois plancher / plafond.</p><div class="exemple"><strong>Ex :</strong> 10 %, mini 500 € · 4 000 € → 500 € · 8 000 € → 800 €</div></div>
+  <div class="typo temporelle"><h4>4️⃣ Franchise TEMPORELLE</h4><p>En <strong>jours/heures</strong> (perte d'exploitation, construction).</p><div class="exemple"><strong>Ex :</strong> 3 jours → pas de couverture pour les 3 premiers jours</div></div>
+</div>
+
+<!-- ============ 4.2.3 ============ -->
+<h2 id="vetuste">⚖️ 4.2.3 — Franchise ≠ Vétusté</h2>
+<div class="fvv">
+  <div class="fvv-card f"><h4>🔴 FRANCHISE</h4><p><strong>Clause contractuelle</strong>, indépendante de l'état du bien. S'applique <strong>même à un bien neuf</strong>.</p></div>
+  <div class="fvv-card v"><h4>🟣 VÉTUSTÉ</h4><p><strong>Évaluation technique</strong> (ancienneté, usage, obsolescence). Vise la <strong>valeur réelle du bien au jour du sinistre</strong>.</p></div>
+</div>
+
+<table>
+<thead><tr><th>Critère</th><th>Franchise</th><th>Vétusté</th></tr></thead>
+<tbody>
+<tr><td><strong>Nature</strong></td><td>Clause contractuelle</td><td>Évaluation technique</td></tr>
+<tr><td><strong>Application</strong></td><td>Déduction directe</td><td>Intégrée dans la valeur d'usage</td></tr>
+<tr><td><strong>Objectif</strong></td><td>Partage du risque</td><td>Refléter l'usure</td></tr>
+<tr><td><strong>Récupérable ?</strong></td><td>❌ Non</td><td>✅ Parfois (valeur à neuf)</td></tr>
+</tbody>
+</table>
+
+<!-- ============ 4.2.4 ============ -->
+<h2 id="modalites">⚙️ 4.2.4 — Modalités pratiques & franchises légales</h2>
+
+<div class="legal">
+<h3>📜 Franchises LÉGALES Cat Nat (au 1ᵉʳ janvier 2025)</h3>
+<ul>
+  <li><span class="chiffre">380 €</span> biens à usage d'habitation / non professionnel</li>
+  <li><span class="chiffre">1 520 €</span> mouvement de terrain (sécheresse / réhydratation des sols)</li>
+</ul>
+</div>
+
+<!-- ============ ROLE EXPERT ============ -->
+<h2 id="expert">🎓 Rôle de l'expert d'assurance</h2>
+<div class="checklist">
+<ul>
+  <li><strong>Vérifier la franchise prévue au contrat</strong> (type, montant, garanties concernées).</li>
+  <li><strong>Contrôler l'exactitude de l'application</strong> (pas de cumul non prévu).</li>
+  <li><strong>Gérer les franchises cumulatives</strong> (par sinistre, par poste, par événement).</li>
+  <li><strong>Clarifier le reste à charge</strong> auprès de l'assuré.</li>
+  <li><strong>Anticiper les effets d'une franchise élevée</strong> en clôture.</li>
+</ul>
+</div>
+
+<!-- ============================================================== -->
+<!-- ============     C A L C U L A T E U R S      ================ -->
+<!-- ============================================================== -->
+
+<h2 id="calcs">🧮 Calculateurs interactifs</h2>
+<p style="font-style:italic;color:#666;">Remplis les champs : les résultats se calculent automatiquement. Idéal pour vérifier un dossier ou simuler un règlement.</p>
+
+<!-- 1. CALCUL VÉTUSTÉ -->
+<div class="calculo">
+  <h3>🏚️ 1. Calculateur de VÉTUSTÉ</h3>
+  <div class="desc">Vétusté = dépréciation d'un bien par l'usure / l'âge. Formule : Valeur à neuf × taux de vétusté.</div>
+  <div class="calc-grid">
+    <div class="field"><label>Valeur à neuf (€)</label><input type="number" id="vet_neuf" value="3000" oninput="calcVetuste()"></div>
+    <div class="field"><label>Âge du bien (années)</label><input type="number" id="vet_age" value="10" oninput="calcVetuste()"></div>
+    <div class="field"><label>Taux de vétusté annuel (%)</label><input type="number" id="vet_taux" value="3" step="0.5" oninput="calcVetuste()"></div>
+    <div class="field"><label>Vétusté max plafonnée (%)</label><input type="number" id="vet_max" value="80" oninput="calcVetuste()"></div>
+  </div>
+  <div id="res_vetuste" class="resultat">—</div>
+</div>
+
+<!-- 2. INDEMNITÉ COMPLETE -->
+<div class="calculo">
+  <h3>💶 2. Calculateur d'INDEMNITÉ COMPLÈTE</h3>
+  <div class="desc">Calcule l'indemnité finale = Dommages − Vétusté − Franchise (plafonnée si nécessaire).</div>
+  <div class="calc-grid">
+    <div class="field"><label>Dommages évalués (€)</label><input type="number" id="ind_dom" value="3500" oninput="calcIndemnite()"></div>
+    <div class="field"><label>Vétusté (€)</label><input type="number" id="ind_vet" value="500" oninput="calcIndemnite()"></div>
+    <div class="field"><label>Franchise (€)</label><input type="number" id="ind_fr" value="300" oninput="calcIndemnite()"></div>
+    <div class="field"><label>Plafond garantie (€) — 0 = aucun</label><input type="number" id="ind_pla" value="0" oninput="calcIndemnite()"></div>
+  </div>
+  <div id="res_indemnite" class="resultat">—</div>
+</div>
+
+<!-- 3. FRANCHISE ABSOLUE -->
+<div class="calculo" style="border-color:var(--rouge);">
+  <h3 style="color:var(--rouge);">🔴 3. Franchise ABSOLUE</h3>
+  <div class="desc">Montant fixe systématiquement déduit, quel que soit le sinistre.</div>
+  <div class="calc-grid">
+    <div class="field"><label>Montant du sinistre (€)</label><input type="number" id="abs_sin" value="3000" oninput="calcAbsolue()"></div>
+    <div class="field"><label>Franchise absolue (€)</label><input type="number" id="abs_fr" value="400" oninput="calcAbsolue()"></div>
+  </div>
+  <div id="res_absolue" class="resultat">—</div>
+</div>
+
+<!-- 4. FRANCHISE RELATIVE -->
+<div class="calculo" style="border-color:var(--orange);">
+  <h3 style="color:var(--orange);">🟠 4. Franchise RELATIVE (seuil)</h3>
+  <div class="desc">Si le sinistre est ≤ franchise → 0 €. Sinon → indemnisation totale, sans déduction.</div>
+  <div class="calc-grid">
+    <div class="field"><label>Montant du sinistre (€)</label><input type="number" id="rel_sin" value="500" oninput="calcRelative()"></div>
+    <div class="field"><label>Franchise relative (seuil €)</label><input type="number" id="rel_fr" value="400" oninput="calcRelative()"></div>
+  </div>
+  <div id="res_relative" class="resultat">—</div>
+</div>
+
+<!-- 5. FRANCHISE PROPORTIONNELLE -->
+<div class="calculo" style="border-color:var(--violet);">
+  <h3 style="color:var(--violet);">🟣 5. Franchise PROPORTIONNELLE</h3>
+  <div class="desc">Franchise = % des dommages, avec plancher (mini) et/ou plafond (maxi).</div>
+  <div class="calc-grid">
+    <div class="field"><label>Montant du sinistre (€)</label><input type="number" id="pro_sin" value="8000" oninput="calcProport()"></div>
+    <div class="field"><label>Taux franchise (%)</label><input type="number" id="pro_taux" value="10" step="0.5" oninput="calcProport()"></div>
+    <div class="field"><label>Plancher / minimum (€)</label><input type="number" id="pro_min" value="500" oninput="calcProport()"></div>
+    <div class="field"><label>Plafond / maximum (€) — 0 = aucun</label><input type="number" id="pro_max" value="1000" oninput="calcProport()"></div>
+  </div>
+  <div id="res_proport" class="resultat">—</div>
+</div>
+
+<!-- 6. FRANCHISE TEMPORELLE -->
+<div class="calculo" style="border-color:var(--vert);">
+  <h3 style="color:var(--vert);">🟢 6. Franchise TEMPORELLE (perte d'exploitation)</h3>
+  <div class="desc">Délai de carence pendant lequel aucune indemnité n'est due. Calcule la perte non couverte + la perte indemnisée.</div>
+  <div class="calc-grid">
+    <div class="field"><label>Perte journalière (€/jour)</label><input type="number" id="tem_jour" value="1000" oninput="calcTemporelle()"></div>
+    <div class="field"><label>Durée totale arrêt (jours)</label><input type="number" id="tem_duree" value="15" oninput="calcTemporelle()"></div>
+    <div class="field"><label>Franchise temporelle (jours)</label><input type="number" id="tem_fr" value="3" oninput="calcTemporelle()"></div>
+  </div>
+  <div id="res_temporelle" class="resultat">—</div>
+</div>
+
+<!-- 7. CAT NAT -->
+<div class="calculo" style="border-color:#f39c12;">
+  <h3 style="color:#f39c12;">⚡ 7. Franchise LÉGALE Cat Nat (2025)</h3>
+  <div class="desc">Franchises fixées par décret pour les catastrophes naturelles.</div>
+  <div class="calc-grid">
+    <div class="field"><label>Montant des dommages (€)</label><input type="number" id="cat_dom" value="8000" oninput="calcCatNat()"></div>
+    <div class="field"><label>Type de sinistre</label>
+      <select id="cat_type" onchange="calcCatNat()">
+        <option value="380">Habitation / non pro (380 €)</option>
+        <option value="1520">Mouvement terrain - sécheresse (1 520 €)</option>
+      </select>
+    </div>
+  </div>
+  <div id="res_catnat" class="resultat">—</div>
+</div>
+
+<!-- 8. CAS COMPLET (sinistre réel) -->
+<div class="calculo" style="border-color:var(--bleu);background:linear-gradient(135deg,#ffffff,#eef5ff);">
+  <h3>🎯 8. SIMULATEUR de dossier complet</h3>
+  <div class="desc">Le plus complet : choisis le type de franchise et entre tous les paramètres du dossier. Idéal pour préparer un règlement.</div>
+  <div class="calc-grid">
+    <div class="field"><label>Valeur à neuf du bien (€)</label><input type="number" id="sim_neuf" value="5000" oninput="calcSimulateur()"></div>
+    <div class="field"><label>Vétusté (%)</label><input type="number" id="sim_vet" value="20" step="1" oninput="calcSimulateur()"></div>
+    <div class="field"><label>Dommages estimés (€)</label><input type="number" id="sim_dom" value="3500" oninput="calcSimulateur()"></div>
+    <div class="field"><label>Type de franchise</label>
+      <select id="sim_type" onchange="calcSimulateur()">
+        <option value="absolue">Absolue (€)</option>
+        <option value="relative">Relative (seuil €)</option>
+        <option value="proportionnelle">Proportionnelle (%)</option>
+      </select>
+    </div>
+    <div class="field"><label>Valeur franchise (€ ou %)</label><input type="number" id="sim_fr" value="300" oninput="calcSimulateur()"></div>
+    <div class="field"><label>Plafond garantie (€) — 0 = aucun</label><input type="number" id="sim_pla" value="0" oninput="calcSimulateur()"></div>
+  </div>
+  <div id="res_simulateur" class="resultat">—</div>
+</div>
+
+<div class="astuce">Tous les calculs se mettent à jour <strong>en direct</strong> dès que tu modifies une valeur. Tu peux imprimer cette page (Ctrl+P) — les chiffres saisis seront conservés sur la page.</div>
+
+<div class="footer">
+Fiche condensée + calculateurs — Formation Expert Bâtiment IARD — §4.2<br>
+Source : KSD FORCECO — Expertise d'assurance bâtiment IARD — Version 2025
+</div>
+
+</div>
+
+<script>
+const eur = n => isFinite(n) ? n.toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2}) + ' €' : '—';
+const num = id => parseFloat(document.getElementById(id).value) || 0;
+
+// 1. VÉTUSTÉ
+function calcVetuste(){
+  const neuf = num('vet_neuf'), age = num('vet_age'), taux = num('vet_taux'), max = num('vet_max');
+  let pct = age * taux;
+  let plafonne = false;
+  if(pct > max){ pct = max; plafonne = true; }
+  const vetMontant = neuf * pct / 100;
+  const valeurUsage = neuf - vetMontant;
+  document.getElementById('res_vetuste').innerHTML =
+    `Taux de vétusté retenu : <strong>${pct} %</strong>${plafonne ? ' (plafonné)' : ''}` +
+    `<div class="detail-calc">${eur(neuf)} × ${pct}% = ${eur(vetMontant)} de vétusté</div>` +
+    `Valeur d'usage (valeur réelle au jour du sinistre) : <strong>${eur(valeurUsage)}</strong>`;
+}
+
+// 2. INDEMNITÉ
+function calcIndemnite(){
+  const dom = num('ind_dom'), vet = num('ind_vet'), fr = num('ind_fr'), pla = num('ind_pla');
+  let base = dom - vet;
+  if(pla > 0 && base > pla) base = pla;
+  let ind = base - fr;
+  if(ind < 0) ind = 0;
+  const el = document.getElementById('res_indemnite');
+  el.className = 'resultat';
+  el.innerHTML =
+    `Indemnité versée à l'assuré : <strong>${eur(ind)}</strong>` +
+    `<div class="detail-calc">${eur(dom)} (dommages) − ${eur(vet)} (vétusté) ${pla>0 ? '→ plafond '+eur(pla)+' ' : ''}− ${eur(fr)} (franchise) = ${eur(ind)}</div>` +
+    `Reste à charge de l'assuré : <strong>${eur(dom - ind)}</strong>`;
+}
+
+// 3. ABSOLUE
+function calcAbsolue(){
+  const sin = num('abs_sin'), fr = num('abs_fr');
+  let ind = sin - fr; if(ind < 0) ind = 0;
+  document.getElementById('res_absolue').innerHTML =
+    `Indemnité : <strong>${eur(ind)}</strong>` +
+    `<div class="detail-calc">${eur(sin)} − ${eur(fr)} = ${eur(ind)}</div>` +
+    `Reste à charge : <strong>${eur(sin - ind)}</strong>`;
+}
+
+// 4. RELATIVE
+function calcRelative(){
+  const sin = num('rel_sin'), fr = num('rel_fr');
+  const el = document.getElementById('res_relative');
+  if(sin <= fr){
+    el.className = 'resultat err';
+    el.innerHTML = `❌ Sinistre ≤ franchise → <strong>Aucune indemnisation (0 €)</strong>` +
+      `<div class="detail-calc">${eur(sin)} ≤ ${eur(fr)} : seuil non atteint</div>`;
+  } else {
+    el.className = 'resultat';
+    el.innerHTML = `✅ Sinistre > franchise → <strong>Indemnisation totale : ${eur(sin)}</strong>` +
+      `<div class="detail-calc">${eur(sin)} > ${eur(fr)} : seuil dépassé, pas de déduction</div>`;
+  }
+}
+
+// 5. PROPORTIONNELLE
+function calcProport(){
+  const sin = num('pro_sin'), taux = num('pro_taux'), min = num('pro_min'), max = num('pro_max');
+  let fr = sin * taux / 100;
+  let note = '';
+  if(fr < min){ fr = min; note = ' (plancher atteint)'; }
+  if(max > 0 && fr > max){ fr = max; note = ' (plafond atteint)'; }
+  let ind = sin - fr; if(ind < 0) ind = 0;
+  document.getElementById('res_proport').innerHTML =
+    `Franchise calculée : <strong>${eur(fr)}</strong>${note}` +
+    `<div class="detail-calc">${eur(sin)} × ${taux}% = ${eur(sin*taux/100)}${note}</div>` +
+    `Indemnité versée : <strong>${eur(ind)}</strong>`;
+}
+
+// 6. TEMPORELLE
+function calcTemporelle(){
+  const jour = num('tem_jour'), duree = num('tem_duree'), fr = num('tem_fr');
+  const joursCouverts = Math.max(0, duree - fr);
+  const perteTotale = jour * duree;
+  const perteNonCouverte = jour * Math.min(fr, duree);
+  const indemnite = jour * joursCouverts;
+  document.getElementById('res_temporelle').innerHTML =
+    `Indemnité versée : <strong>${eur(indemnite)}</strong> (${joursCouverts} jours couverts)` +
+    `<div class="detail-calc">Perte totale ${eur(perteTotale)} − ${fr} jours non couverts (${eur(perteNonCouverte)}) = ${eur(indemnite)}</div>` +
+    `Reste à charge de l'assuré : <strong>${eur(perteNonCouverte)}</strong>`;
+}
+
+// 7. CAT NAT
+function calcCatNat(){
+  const dom = num('cat_dom'), fr = parseFloat(document.getElementById('cat_type').value);
+  let ind = dom - fr; if(ind < 0) ind = 0;
+  const label = fr === 380 ? 'Habitation' : 'Sécheresse / mouvement terrain';
+  document.getElementById('res_catnat').innerHTML =
+    `Franchise légale (${label}) : <strong>${eur(fr)}</strong>` +
+    `<div class="detail-calc">${eur(dom)} − ${eur(fr)} = ${eur(ind)}</div>` +
+    `Indemnité versée : <strong>${eur(ind)}</strong>`;
+}
+
+// 8. SIMULATEUR
+function calcSimulateur(){
+  const neuf = num('sim_neuf'), vetPct = num('sim_vet'), dom = num('sim_dom');
+  const type = document.getElementById('sim_type').value;
+  const frVal = num('sim_fr'), pla = num('sim_pla');
+
+  const vetMontant = dom * vetPct / 100;
+  let base = dom - vetMontant;
+  if(pla > 0 && base > pla) base = pla;
+
+  let fr = 0, frDetail = '';
+  if(type === 'absolue'){ fr = frVal; frDetail = `franchise absolue ${eur(frVal)}`; }
+  else if(type === 'relative'){
+    if(base <= frVal){
+      document.getElementById('res_simulateur').innerHTML =
+        `❌ Sinistre ≤ franchise relative → <strong>0 €</strong>` +
+        `<div class="detail-calc">Base indemnisable ${eur(base)} ≤ franchise relative ${eur(frVal)}</div>` +
+        `Reste à charge : <strong>${eur(dom)}</strong>`;
+      return;
+    }
+    fr = 0; frDetail = `franchise relative ${eur(frVal)} (seuil dépassé, pas de déduction)`;
+  }
+  else if(type === 'proportionnelle'){
+    fr = base * frVal / 100;
+    frDetail = `franchise proportionnelle ${frVal}% de ${eur(base)} = ${eur(fr)}`;
+  }
+
+  let ind = base - fr; if(ind < 0) ind = 0;
+  document.getElementById('res_simulateur').innerHTML =
+    `📊 Récapitulatif du dossier` +
+    `<div class="detail-calc">` +
+    `• Dommages : ${eur(dom)}<br>` +
+    `• Vétusté ${vetPct}% : −${eur(vetMontant)}<br>` +
+    `${pla>0 ? '• Plafond garantie : '+eur(pla)+'<br>' : ''}` +
+    `• Base indemnisable : ${eur(base)}<br>` +
+    `• ${frDetail}<br>` +
+    `</div>` +
+    `Indemnité versée : <strong>${eur(ind)}</strong><br>` +
+    `Reste à charge total : <strong>${eur(dom - ind)}</strong>`;
+}
+
+// Initialisation au chargement
+calcVetuste(); calcIndemnite(); calcAbsolue(); calcRelative();
+calcProport(); calcTemporelle(); calcCatNat(); calcSimulateur();
+</script>
+
+</body>
+</html>
